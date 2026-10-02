@@ -4,7 +4,7 @@ A federated Flutter plugin for integrating with the native MapsIndoors SDK.
 
 | Platform     | Android | iOS   |
 | ------------ | ------- | ----- |
-| **Supports** | SDK 21+ | 14.0+ |
+| **Supports** | SDK 21+ | 16.0+ |
 
 ## Features
 
@@ -21,7 +21,7 @@ This plugin is based on the MapsIndoors V4 SDK for Android and iOS.
 Add MapsIndoors to your `pubspec.yaml`.
 ​
 ```yaml
-mapsindoors_googlemaps: ^4.7.3
+mapsindoors_googlemaps: ^4.8.0
 ```
 
 ### Android
