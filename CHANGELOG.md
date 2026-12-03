@@ -1,5 +1,31 @@
 # Changelog
 
+## 4.9.0
+
+### Added
+
+* `MPDisplayRule.getIconScale` and `setIconScale`, a multiplier for the size of a location's icon. The getter returns 1 when nothing sets a scale. Once set on a rule, it cannot be cleared to inherit from the parent rule again.
+* `MPDisplayRule.getIconZoomFactor` and `setIconZoomFactor`, the factor an icon grows to as the map zooms in across the solution's icon zoom band. It must be finite and greater than 0 and at most 4; other values are ignored. The getter returns 1 when nothing sets a factor, and like the scale, it cannot be cleared once set. Only Mapbox draws it; Google Maps ignores it.
+* `MPSolutionConfig.iconScaleZoomFrom` and `iconScaleZoomTo`, the bounds of the icon zoom band as the solution stores them. They are null when the solution sets none, in which case the SDKs use 18 and 22.
+
+### Changed
+
+* On iOS, the plugins are installed only through Swift Package Manager, and their CocoaPods podspecs are removed: the MapsIndoors iOS SDK is no longer published to CocoaPods after 4.25.0. Flutter's Swift Package Manager support has to be on. It is on by default from Flutter 3.44; in Flutter 3.27 to 3.41, turn it on with `flutter config --enable-swift-package-manager`. `mapsindoors_googlemaps` and `mapsindoors_mapbox` need Flutter 3.27 or later, also in apps that build only for Android. Apps that must build with CocoaPods can stay on 4.8.x.
+* Updated MapsIndoors SDKs:
+  * Android to [4.25.0](https://docs.mapsindoors.com/other/changelog/android-sdk/v4#id-4.25.0-2026-11-16)
+  * iOS to [4.26.0](https://docs.mapsindoors.com/other/changelog/ios-sdk/v4#id-4.26.0-2026-11-25)
+* On iOS, the MapsIndoors SDK now depends on Google Maps SDK 11.2.0. An app that adds the Google Maps SDK itself must move to the same version.
+* On Android, the packages now depend on `androidx.lifecycle` 2.7.0.
+
+### Fixed
+
+* The plugins now build in Android apps that use Android Gradle Plugin 9, such as apps created with Flutter 3.50. AGP 9 rejected the plugins' build file because it named `proguard-android.txt`.
+* On iOS, a `MapsIndoorsWidget` no longer crashes the app when the app's `Info.plist` has no `GoogleMapsAPIKey`. Its `readyListener` is called with an `MPError` that names the missing key instead.
+* On iOS, a `MapsIndoorsWidget`'s `readyListener` is now called with an error when MapsIndoors returns no map control, instead of never being called.
+* On iOS, setting a default route stop icon from a URL with `setDefaultRouteStopIcon` no longer crashes the app.
+* On Android, `getRoute` no longer crashes the app with "Reply already submitted" when it is called for a route inside a venue before the map is ready.
+* Android release builds with R8, which Flutter enables by default, no longer fail on missing OkHttp TLS provider classes. The plugin's consumer rules now cover them.
+
 ## 4.8.0
 
 ### Changed

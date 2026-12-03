@@ -254,11 +254,11 @@ Future<bool> isBaseMapCachingSupported() =>
 
 /// Enables caching of the map provider's own base-map tiles for the loaded dataset, so the base map underneath MapsIndoors still renders while the device is offline.
 ///
-/// Call this after [loadMapsIndoors] and after a [MapsIndoorsWidget] has been built: the dataset is identified by the loaded API key, and the map provider registers the cache implementation when the map view is created. Called earlier, it returns an [MPError] with code [MPError.baseMapCachingNotRegistered].
+/// Call this after [loadMapsIndoors], which identifies the dataset by its API key. No [MapsIndoorsWidget] is needed, so tiles can be cached before the map is first shown.
 ///
 /// This only sets the flag. Nothing is downloaded until [synchronizeBaseMapTiles] is called.
 ///
-/// [styleSource] must be the Mapbox style the live map renders, because caching one style while displaying another fails silently and only shows up as a blank base map when the device goes offline. It is read on Android only. On iOS the SDK caches the style the map is set up to render, including one set with [MapsIndoorsWidget.mapStyleUri], so [styleSource] is ignored there and the same call works on both platforms.
+/// [styleSource] must be the Mapbox style the live map renders, because caching one style while displaying another fails silently and only shows up as a blank base map when the device goes offline. It is read on Android only. On iOS the SDK caches the style the map is set up to render, including one set with [MapsIndoorsWidget.mapStyleUri], so [styleSource] is ignored there and the same call works on both platforms. Before a [MapsIndoorsWidget] has been built, iOS caches the MapsIndoors style, so an app with its own style should build the widget before calling [synchronizeBaseMapTiles].
 ///
 /// [scope] governs how much MapsIndoors *content* is cached, and applies only when the dataset is not already being managed - which it usually is, because [loadMapsIndoors] registers it. It has no effect on which base-map tiles are downloaded.
 ///
@@ -271,7 +271,7 @@ Future<MPError?> enableBaseMapCaching(
 
 /// Downloads the base-map tiles for every dataset that [enableBaseMapCaching] has been called for, one region per venue.
 ///
-/// The dataset's venues must already be on the device, which [loadMapsIndoors] takes care of for the loaded solution. A download covers a whole venue and can take several minutes; calling this again for an already-cached dataset refreshes it rather than duplicating it.
+/// The dataset's venues must already be on the device, which [loadMapsIndoors] takes care of for the loaded solution. A [MapsIndoorsWidget] is not needed. A download covers a whole venue and can take several minutes; calling this again for an already-cached dataset refreshes it rather than duplicating it.
 ///
 /// [onProgress] reports a fraction from 0.0 to 1.0 while the download runs, ending at 1.0 on success. It is never invoked on the Google Maps flavour. Only one synchronization can run at a time - starting a second before the first completes throws a [StateError].
 ///

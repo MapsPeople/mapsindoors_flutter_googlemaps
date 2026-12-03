@@ -1,12 +1,12 @@
 name: mapsindoors_googlemaps
 description: A MapsIndoors flutter plugin using the Mapbox platform for Android and iOS app usage.
-version: 4.8.0
+version: 4.9.0
 repository: https://github.com/MapsPeople/mapsindoors_flutter_googlemaps
 homepage: https://www.mapsindoors.com/
 
 environment:
   sdk: ">=2.18.0 <4.0.0"
-  flutter: ">=2.5.0"
+  flutter: ">=3.27.0"
 
 flutter:
   plugin:
@@ -19,9 +19,9 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  mapsindoors_googlemaps_android: 4.8.0
-  mapsindoors_googlemaps_ios: 4.8.0
-  mapsindoors_platform_interface: 4.8.0
+  mapsindoors_googlemaps_android: 4.9.0
+  mapsindoors_googlemaps_ios: 4.9.0
+  mapsindoors_platform_interface: 4.9.0
 
 
 dev_dependencies:

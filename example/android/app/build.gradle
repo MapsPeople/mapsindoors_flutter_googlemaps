@@ -51,6 +51,11 @@ android {
         versionName flutterVersionName
     }
 
+    // Release builds run lintVital over the plugin module, and Android Lint's K2 frontend, the only one since AGP 9.3, crashes on the shared Kotlin core symlinked in at src/main/kotlin/com/mapspeople/mapsindoors/core: it resolves the files to their canonical path under AndroidCore/, outside the module, and fails with "findFirCompiledSymbol only works on compiled declarations". Before 9.3, android.lint.useK2Uast=false selected the old frontend; AGP 9.3 removed that flag. Moving the symlink out of the src/main/kotlin source root is not an option either, because Flutter derives the plugin's main class path from `package:` in pubspec.yaml and fails with "doesn't have a main class defined" before Gradle runs. The example compiles the symlinked core itself because pubspec_overrides.yaml resolves the plugin by path. The published copy has no symlink, since push.sh deletes example/pubspec_overrides.yaml and copies with `cp -RL`, so release lint could be turned back on there.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

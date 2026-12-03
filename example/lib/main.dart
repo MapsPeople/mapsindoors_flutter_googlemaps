@@ -1,3 +1,5 @@
+// The framework's Material library is deprecated since Flutter 3.47 in favour of material_ui, which needs Flutter 3.47; the example keeps it so it runs on the same Flutter versions as the plugin.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:mapsindoors_googlemaps/mapsindoors.dart';
 import 'package:mapsindoors_example/route_handler.dart';

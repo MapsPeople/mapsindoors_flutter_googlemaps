@@ -18,10 +18,10 @@ This plugin is based on the MapsIndoors V4 SDK for Android and iOS.
 
 ## Getting Started
 ​
-Add MapsIndoors to your `pubspec.yaml`.
+Add MapsIndoors to your `pubspec.yaml`. The plugin needs Flutter 3.27 or later.
 ​
 ```yaml
-mapsindoors_googlemaps: ^4.8.0
+mapsindoors_googlemaps: ^4.9.0
 ```
 
 ### Android
@@ -58,6 +58,10 @@ allprojects {
 }
 ```
 ### iOS
+
+The MapsIndoors SDK requires iOS 16, so set your app's iOS deployment target to 16.0 or later.
+
+The iOS part of this plugin is installed through Swift Package Manager, so Flutter's Swift Package Manager support has to be on. It is on by default from Flutter 3.44. In Flutter 3.27 to 3.41, turn it on with `flutter config --enable-swift-package-manager`.
 
 #### iOS Google Maps Setup
 
